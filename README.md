@@ -1,4 +1,5 @@
-# OpenFF Ligand Parametrization for Gromacs
+# OpenFF Ligand PArametrization 
+## for Gromacs
 
 Reads an SDF file, parametrizes each molecule with the OpenFF force field,
 and writes one folder per ligand containing Gromacs-ready files.
