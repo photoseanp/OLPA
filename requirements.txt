@@ -1,0 +1,13 @@
+# Env managment
+conda
+
+# Core chemistry
+rdkit>=2023.3.2
+
+# OpenFF stack
+openff-toolkit>=0.16.0
+openff-interchange>=0.3.26
+openff-forcefields>=2024.4.0
+
+# OpenMM needed for PDB export by interchange
+openmm>=8.0.0
