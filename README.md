@@ -1,53 +1,78 @@
-#OpenFF Ligand Parametrization for Gromacs
+# OpenFF Ligand Parametrization for Gromacs
 
 Reads an SDF file, parametrizes each molecule with the OpenFF force field,
 and writes one folder per ligand containing Gromacs-ready files.
 
-##Usage
+## Usage
 
-Terminal
+### 1. Create environment and install dependencies
 
-1. Create the virtual environment and install all dependencies
+**macOS / Linux**
+```bash
+bash setup_env.sh
+```
 
-bash setup_env.sh (Unix)
+**Windows**
+```bat
+setup_env.bat
+```
 
-setup_env.bat (Windows)
+### 2. Activate the environment
 
-2. Activate the environment
-
+```bash/bat
 conda activate openff_env
+```
 
-3. Run parametrization
+### 3. Run parametrization
 
-python parametrize.py example.sdf --outdir output
+```bash/bat
+python parametrize.py run example.sdf --outdir output
+```
 
-4. [Optionally] run verification of created files
+### 4. Verify output files (optional)
 
-python parametrize.py verify example.sdf --outdir 
+```bash/bat
+python parametrize.py verify example.sdf --outdir output
+```
 
-###NB on coordinates
+## Output structure
 
+```
+output/
+	CHEMBL45305/
+		ligand.gro      # coordinates (Gromacs format)
+		ligand.pdb      # coordinates (PDB format)
+		topol.top       # force field topology
+```
+
+## Notes
+
+### Coordinates
 Coordinates are read from the SDF via RDKit (`removeHs=False`).
 No minimization or conformation generation is performed.
-Note that example mols are registered as 2D, though they are actually 3D
+Input molecules are registered as 2D in the SDF header,
+but contain valid 3D coordinates.
 
-###NB on output
+### Warnings
+The following warnings may appear during execution and can be safely ignored:
 
-While compiling warning message:
+**RDKit 2D/3D warning**
+```
+Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero.
+```
+Input molecules are flagged as 2D in the SDF header despite having 3D geometry.
 
-'Warning: molecule is tagged as 2D, but at least one Z coordinate is not zero. Marking the mol as 3D.'
+**PyTorch FutureWarning**
+```
+FutureWarning: torch.distributed.reduce_op is deprecated
+```
+Caused by an internal PyTorch compatibility issue inside `openff-interchange`.
+Not related to this pipeline.
 
-appears, because input mols are registered as 2D, while containing parameters for 3D geometry
+To suppress all warnings, keep `suppress_warnings()` enabled in `main()`.
+To show warnings, comment out that line.
 
-Also warning message:
+## Requirements
 
-'.py:1119: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead if isinstance(obj, functools._lru_cache_wrapper) and obj.__module__.startswith("openff.interchange"):'
-
-appears, because of PyTorch (that is not needed here) bug.
-
-You can comment first line in **def main()** to show such messages or comment it to make output cleaner.
-
-###Requirements
-
-See `requirements.txt`.  
-All installed automatically by `setup_env.sh`.
+See `environment.yml` (conda) or `requirements.txt` (pip).
+All dependencies are installed automatically by the setup script.
