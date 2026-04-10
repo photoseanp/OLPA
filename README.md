@@ -5,11 +5,13 @@ and writes one folder per ligand containing Gromacs-ready files.
 
 ##Usage
 
-in bash
+Terminal
 
 1. Create the virtual environment and install all dependencies
 
-bash setup_env.sh
+bash setup_env.sh (Unix)
+
+setup_env.bat (Windows)
 
 2. Activate the environment
 
